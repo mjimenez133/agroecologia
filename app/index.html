@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>AgroApp – Indicadores de Sostenibilidad</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- PORTADA -->
+  <header id="pantalla-portada" class="pantalla pantalla-activa">
+    <div class="portada-contenido">
+      <img src="assets/img/portada1.png" alt="Portada agroecológica" class="portada-img" />
+      <div class="portada-texto">
+        <h1>Indicadores de Sostenibilidad</h1>
+        <h2>Transición Agroecológica Predial</h2>
+        <p>Guía educativa para evaluar y planear la finca con 10 indicadores.</p>
+        <button id="btn-entrar" class="btn-principal">Entrar a la guía</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENÚ DE INDICADORES -->
+  <main id="pantalla-indicadores" class="pantalla">
+    <header class="barra-superior">
+      <button class="btn-volver" id="btn-volver-portada">←</button>
+      <h1>Mis indicadores de sostenibilidad</h1>
+    </header>
+
+    <section id="lista-indicadores" class="grid-indicadores">
+      <!-- Se llena dinámicamente desde app.js -->
+    </section>
+  </main>
+
+  <!-- DETALLE DE INDICADOR -->
+  <section id="pantalla-indicador" class="pantalla">
+    <header class="barra-superior">
+      <button class="btn-volver" id="btn-volver-lista">←</button>
+      <h1 id="titulo-indicador"></h1>
+    </header>
+
+    <article class="contenedor-indicador">
+      <div class="bloque-ilustracion">
+        <img id="img-indicador" class="img-indicador" alt="Ilustración indicador" />
+      </div>
+
+      <div class="bloque-descripcion">
+        <p id="descripcion-indicador" class="descripcion"></p>
+
+        <video id="video-indicador" class="video-indicador" controls>
+          <source id="video-source" src="" type="video/mp4" />
+          Tu navegador no soporta video HTML5.
+        </video>
+      </div>
+
+      <div class="bloque-evaluacion">
+        <h2>¿Cómo está mi finca?</h2>
+        <p class="texto-ayuda">
+          Elige la opción que más se parezca a tu finca. No hay respuestas malas.
+        </p>
+        <div id="opciones-niveles" class="lista-niveles">
+          <!-- Niveles 1 a 5 generados por JS -->
+        </div>
+
+        <div class="resultado-semáforo">
+          <h3>Semáforo de sostenibilidad</h3>
+          <div class="semáforo">
+            <span id="luz-roja" class="luz"></span>
+            <span id="luz-amarilla" class="luz"></span>
+            <span id="luz-verde" class="luz"></span>
+          </div>
+          <p id="mensaje-recomendacion" class="recomendacion"></p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
